@@ -29,6 +29,21 @@ export const routes = [
   { path: "/contact", priority: 0.7, changeFrequency: "yearly" as const },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" as const },
+  { path: "/cookies", priority: 0.3, changeFrequency: "yearly" as const },
+  { path: "/ethics", priority: 0.4, changeFrequency: "yearly" as const },
+  { path: "/corrections", priority: 0.4, changeFrequency: "yearly" as const },
+  { path: "/grievance", priority: 0.4, changeFrequency: "yearly" as const },
+  {
+    path: "/advertising-policy",
+    priority: 0.3,
+    changeFrequency: "yearly" as const,
+  },
+  { path: "/refunds", priority: 0.3, changeFrequency: "yearly" as const },
+  {
+    path: "/contributor-terms",
+    priority: 0.3,
+    changeFrequency: "yearly" as const,
+  },
 ] as const;
 
 export type AppRoute = (typeof routes)[number]["path"];

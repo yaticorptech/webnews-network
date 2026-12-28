@@ -19,38 +19,18 @@ export const generateMetadata = pageMetadata({
   },
 });
 
-const desks = [
-  {
-    title: { en: "General Enquiries" },
-    email: site.emails.general,
-    subject: "General enquiry",
-  },
-  {
-    title: { en: "Advertising" },
-    email: site.emails.advertising,
-    subject: "Advertising enquiry",
-  },
-  {
-    title: { en: "Partnerships" },
-    email: site.emails.partnerships,
-    subject: "Partnership enquiry",
-  },
-  {
-    title: { en: "Careers" },
-    email: site.emails.careers,
-    subject: "Careers enquiry",
-  },
-  {
-    title: { en: "Editorial" },
-    email: site.emails.editorial,
-    subject: "Editorial enquiry",
-  },
-  {
-    title: { en: "Corporate" },
-    email: site.emails.corporate,
-    subject: "Corporate enquiry",
-  },
+/** Topics only pre-fill the subject line — everything lands in one inbox. */
+const topics = [
+  { label: { en: "General" }, subject: "General enquiry" },
+  { label: { en: "Advertising" }, subject: "Advertising enquiry" },
+  { label: { en: "Partnerships" }, subject: "Partnership enquiry" },
+  { label: { en: "Careers" }, subject: "Careers enquiry" },
+  { label: { en: "Editorial" }, subject: "Editorial enquiry" },
+  { label: { en: "Corporate" }, subject: "Corporate enquiry" },
 ];
+
+const mailto = (subject: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export default async function ContactPage({ params }: PageParams) {
   const locale = await resolveLocale(params);
@@ -72,45 +52,104 @@ export default async function ContactPage({ params }: PageParams) {
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[0.62fr_0.38fr]">
-          <ul className="grid gap-5 sm:grid-cols-2">
-            {desks.map((d) => (
-              <li key={d.email + d.subject}>
-                <Card interactive className="flex h-full flex-col">
-                  <h2 className="text-base font-semibold text-strong">
-                    {t(d.title, locale)}
-                  </h2>
+          <Card className="p-8 md:p-10">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
+              Contact us
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-body">
+              One inbox for every enquiry — advertising, partnerships, careers,
+              editorial and corporate. Write or call and the right person will
+              get back to you.
+            </p>
+
+            <dl className="mt-8 grid gap-8 border-t border-subtle pt-8 sm:grid-cols-2">
+              <div className="min-w-0">
+                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                  Email
+                </dt>
+                <dd className="mt-2">
                   <a
-                    href={`mailto:${d.email}?subject=${encodeURIComponent(d.subject)}`}
-                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent"
+                    href={mailto("Enquiry")}
+                    className="break-all text-lg font-semibold text-strong transition-colors hover:text-accent md:text-xl"
                   >
-                    {d.email}
-                    <span aria-hidden>→</span>
+                    {site.email}
                   </a>
-                </Card>
-              </li>
-            ))}
-          </ul>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                  Phone
+                </dt>
+                <dd className="mt-2">
+                  <a
+                    href={`tel:${site.phone.e164}`}
+                    className="text-lg font-semibold tabular-nums text-strong transition-colors hover:text-accent md:text-xl"
+                  >
+                    {site.phone.display}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href={mailto("Enquiry")} external>
+                Send an email
+              </ButtonLink>
+              <a
+                href={`tel:${site.phone.e164}`}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-subtle px-5 py-2.5 text-sm font-semibold text-strong transition-colors duration-200 hover:border-[color-mix(in_oklab,var(--accent)_60%,transparent)] hover:text-accent"
+              >
+                Call us
+              </a>
+            </div>
+
+            <div className="mt-8 border-t border-subtle pt-6">
+              <p className="text-sm text-muted">
+                Writing about something specific? Pick a topic and we&apos;ll
+                fill in the subject line.
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {topics.map((topic) => (
+                  <li key={topic.subject}>
+                    <a
+                      href={mailto(topic.subject)}
+                      className="inline-flex min-h-10 items-center rounded-full border border-subtle px-4 text-sm font-medium text-body transition-colors hover:border-[color-mix(in_oklab,var(--accent)_60%,transparent)] hover:text-accent"
+                    >
+                      {t(topic.label, locale)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Card>
 
           <aside className="space-y-5">
             <Card>
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
-                Company
+                Registered office
               </h2>
               <address className="mt-4 not-italic text-sm leading-relaxed text-body">
-                {site.legalName}
-                <br />
-                {site.country}
+                <span className="font-semibold text-strong">
+                  {site.registeredName}
+                </span>
+                {site.address.lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
               </address>
-              <div className="mt-6">
-                <ButtonLink
-                  href={`mailto:${site.emails.general}?subject=${encodeURIComponent(
-                    "Enquiry",
-                  )}`}
-                  external
-                >
-                  Send enquiry
-                </ButtonLink>
-              </div>
+              <dl className="mt-5 space-y-3 border-t border-subtle pt-5 text-sm">
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="text-muted">CIN</dt>
+                  <dd className="break-all text-right tabular-nums text-body">
+                    {site.cin}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <dt className="text-muted">D-U-N-S</dt>
+                  <dd className="tabular-nums text-body">{site.duns}</dd>
+                </div>
+              </dl>
             </Card>
 
             <Card>
@@ -142,8 +181,16 @@ export default async function ContactPage({ params }: PageParams) {
         <SectionHead
           eyebrow="Grievance"
           title="Something we should put right?"
-          lede="For grievances about published content or the service, write to the editorial desk with the details — grievances are acknowledged and handled with priority."
+          lede="Grievances about published content, advertising or the service are acknowledged within 24 hours and decided within 15 days."
         />
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href={`/${locale}/grievance`}>
+            How to raise a grievance
+          </ButtonLink>
+          <ButtonLink href={`/${locale}/corrections`} variant="secondary">
+            Corrections &amp; takedowns
+          </ButtonLink>
+        </div>
       </Section>
     </>
   );

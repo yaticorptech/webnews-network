@@ -26,6 +26,18 @@ const facts = [
     value: { en: site.legalName },
   },
   {
+    label: { en: "CIN" },
+    value: { en: site.cin },
+  },
+  {
+    label: { en: "D-U-N-S" },
+    value: { en: site.duns },
+  },
+  {
+    label: { en: "Registered office" },
+    value: { en: site.address.lines.join(", ") },
+  },
+  {
     label: { en: "Flagship platform" },
     value: { en: "WebNews.in" },
   },
@@ -38,6 +50,10 @@ const facts = [
   {
     label: { en: "General enquiries" },
     value: { en: site.emails.general },
+  },
+  {
+    label: { en: "Phone" },
+    value: { en: site.phone.display },
   },
 ];
 

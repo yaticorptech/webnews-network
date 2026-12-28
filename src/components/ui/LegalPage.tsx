@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { PageHero, Section } from "@/components/ui/primitives";
 import type { Locale } from "@/i18n/config";
 import { t, type Localized } from "@/i18n/localized";
@@ -15,6 +16,7 @@ export function LegalPage({
   lede,
   updated,
   clauses,
+  children,
 }: {
   locale: Locale;
   eyebrow: string;
@@ -22,6 +24,8 @@ export function LegalPage({
   lede: string;
   updated: string;
   clauses: LegalClause[];
+  /** Optional lead block (e.g. a contact card) shown above the clauses. */
+  children?: ReactNode;
 }) {
   return (
     <>
@@ -52,6 +56,7 @@ export function LegalPage({
           </nav>
 
           <div className="space-y-10">
+            {children}
             {clauses.map((c, i) => (
               <article key={i} id={`s-${i + 1}`} className="scroll-mt-28">
                 <h2 className="text-xl font-semibold text-strong">

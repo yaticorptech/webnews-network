@@ -12,23 +12,57 @@ export const site = {
   domain: "webnews.in",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://webnews.in",
   founded: "2024",
+  /** Name exactly as registered with the Registrar of Companies. */
+  registeredName: "WEBNEWS NETWORK PRIVATE LIMITED",
+  /** Statutory identifiers — shown wherever the company is formally named. */
+  cin: "U63910MH2026PTC475533",
+  duns: "312112533",
   /** General enquiries — the default public contact channel. */
-  email: "hello@webnews.in",
-  adsEmail: "advertise@webnews.in",
+  email: "contact@webnewsnetwork.in",
+  adsEmail: "contact@webnewsnetwork.in",
   /** Desk-level addresses as published on the contact page. */
   emails: {
-    general: "hello@webnews.in",
-    advertising: "advertise@webnews.in",
-    partnerships: "partners@webnews.in",
-    careers: "careers@webnews.in",
-    editorial: "editorial@webnews.in",
-    corporate: "corporate@webnews.in",
+    general: "contact@webnewsnetwork.in",
+    advertising: "contact@webnewsnetwork.in",
+    partnerships: "contact@webnewsnetwork.in",
+    careers: "contact@webnewsnetwork.in",
+    editorial: "contact@webnewsnetwork.in",
+    corporate: "contact@webnewsnetwork.in",
+  },
+  phone: {
+    /** Human-readable form. */
+    display: "+91 81235 02595",
+    /** E.164, for tel: links and structured data. */
+    e164: "+918123502595",
+  },
+  /** Registered office. `lines` is the display form, the rest feeds schema.org. */
+  address: {
+    lines: [
+      "1702, 17th Floor, Crescenzo Building",
+      "Opp. MCA Ground, Bandra Kurla Complex",
+      "Bandra (East), Mumbai, Maharashtra 400051",
+      "India",
+    ],
+    street:
+      "1702, 17th Floor, Crescenzo Building, Opp. MCA Ground, Bandra Kurla Complex, Bandra (East)",
+    locality: "Mumbai",
+    region: "Maharashtra",
+    postalCode: "400051",
   },
   /**
-   * No street/city address is published. Email is the only public contact
-   * channel — do not reintroduce a locality here unless it is the registered
-   * office.
+   * Grievance Officer under the IT Rules 2021 and rule 26 of the Companies
+   * (Incorporation) Rules. Fill in `name` once the appointment is made — the
+   * footer and the grievance page pick it up automatically.
    */
+  grievanceOfficer: {
+    name: "" as string,
+    designation: "Grievance Officer",
+  },
+  /**
+   * Self-regulating body the publisher belongs to under the IT Rules 2021.
+   * Leave empty until membership is confirmed; the grievance page adapts.
+   */
+  selfRegulatoryBody: "" as string,
   country: "India",
   countryCode: "IN",
   /* Core positioning — keep this wording consistent across the whole site. */
@@ -236,6 +270,12 @@ export const footerNav: NavGroup[] = [
 export const footerLegalNav: NavItem[] = [
   { href: "/privacy", label: { en: "Privacy Policy" } },
   { href: "/terms", label: { en: "Terms of Use" } },
+  { href: "/cookies", label: { en: "Cookie Notice" } },
   { href: "/trust", label: { en: "Editorial Policy" } },
-  { href: "/contact", label: { en: "Grievance / Contact" } },
+  { href: "/ethics", label: { en: "Code of Ethics" } },
+  { href: "/corrections", label: { en: "Corrections & Takedowns" } },
+  { href: "/grievance", label: { en: "Grievance Redressal" } },
+  { href: "/advertising-policy", label: { en: "Advertising Policy" } },
+  { href: "/refunds", label: { en: "Refunds & Cancellations" } },
+  { href: "/contributor-terms", label: { en: "Contributor Terms" } },
 ];
