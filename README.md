@@ -6,7 +6,7 @@ commercial and legal page set.
 
 Built to the structure of a media-group corporate site — hero, proof numbers,
 brand/vertical grid, editorial standards, values, timeline, leadership,
-commercial CTA — with the newsroom itself living separately at `webnews.in`.
+commercial CTA — with the newsroom itself living separately at `webnewsx.com`.
 
 ## Stack
 

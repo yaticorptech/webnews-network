@@ -44,9 +44,11 @@ export async function generateMetadata({
 
 /**
  * Applied before first paint so the stored theme never flashes.
- * Kept inline and tiny; it is the only blocking script on the page.
+ * Light is the standard theme for every visitor; dark applies only when the
+ * reader has chosen it with the toggle. The OS preference is deliberately
+ * not consulted. Kept inline and tiny; it is the only blocking script.
  */
-const themeBootScript = `(function(){try{var s=localStorage.getItem('webnews-theme');var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}})()`;
+const themeBootScript = `(function(){try{document.documentElement.classList.toggle('dark',localStorage.getItem('webnews-theme')==='dark')}catch(e){}})()`;
 
 /**
  * Splash runs once per tab. Marking <html> here — before the first paint —

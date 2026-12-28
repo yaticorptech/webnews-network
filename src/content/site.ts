@@ -9,8 +9,15 @@ import type { Localized } from "@/i18n/localized";
 export const site = {
   name: "WebNews Network",
   legalName: "WebNews Network Pvt. Ltd.",
-  domain: "webnews.in",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://webnews.in",
+  /** This corporate site's own domain — not the news platform's. */
+  domain: "webnewsnetwork.in",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.webnewsnetwork.in",
+  /** The flagship news platform, which lives on its own domain. */
+  platform: {
+    name: "WebNewsX",
+    domain: "webnewsx.com",
+    url: "https://www.webnewsx.com",
+  },
   founded: "2024",
   /** Name exactly as registered with the Registrar of Companies. */
   registeredName: "WEBNEWS NETWORK PRIVATE LIMITED",
@@ -88,7 +95,7 @@ export const site = {
   },
   /** Live product surfaces that sit outside this corporate site. */
   product: {
-    newsroom: "https://webnews.in",
+    newsroom: "https://www.webnewsx.com",
     advertiserRegister: "https://webnews.in/advertiser/register",
     adSlots: "https://webnews.in/advertiser/ad-slots",
     careersApply: "https://www.webnews.in/careers/apply",
@@ -209,73 +216,54 @@ export const utilityNav: NavItem[] = [
 ];
 
 /**
- * Footer columns — mirrors the corporate footer specification, which is wider
- * than the header nav and includes the flagship platform's verticals.
+ * Footer columns — deliberately short. The footer is a compact index of the
+ * main destinations, not a second site map; deep links live on the pages.
  */
 export const footerNav: NavGroup[] = [
   {
     label: { en: "Company" },
     items: [
       { href: "/about", label: { en: "About Us" } },
-      { href: "/vision", label: { en: "Our Vision" } },
-      { href: "/mission", label: { en: "Our Mission" } },
-      { href: "/network", label: { en: "Our Network" } },
-      { href: "/technology", label: { en: "Technology" } },
+      { href: "/vision", label: { en: "Vision" } },
+      { href: "/mission", label: { en: "Mission" } },
       { href: "/careers", label: { en: "Careers" } },
-    ],
-  },
-  {
-    label: { en: "WebNews" },
-    items: [
-      {
-        href: "https://webnews.in",
-        label: { en: "WebNews.in" },
-        external: true,
-      },
-      { href: "/local-news", label: { en: "Local News" } },
-      { href: "/network#business", label: { en: "Business" } },
-      { href: "/network#education", label: { en: "Education" } },
-      { href: "/network#sports", label: { en: "Sports" } },
-      { href: "/network#community", label: { en: "Community" } },
-      { href: "/network#events", label: { en: "Events" } },
-    ],
-  },
-  {
-    label: { en: "Business" },
-    items: [
-      { href: "/advertise", label: { en: "Advertise With Us" } },
-      { href: "/partnerships", label: { en: "Partner With Us" } },
-      { href: "/media-kit", label: { en: "Media Kit" } },
-      { href: "/corporate", label: { en: "Corporate Enquiries" } },
+      { href: "/contact", label: { en: "Contact" } },
     ],
   },
   {
     label: { en: "Network" },
     items: [
-      { href: "/correspondents", label: { en: "Become a Correspondent" } },
-      { href: "/partnerships#content", label: { en: "Content Partners" } },
       {
-        href: "/partnerships#institutional",
-        label: { en: "Institutional Partners" },
+        href: "https://www.webnewsx.com",
+        label: { en: "WebNewsX" },
+        external: true,
       },
-      { href: "/partnerships#media", label: { en: "Media Partners" } },
-      {
-        href: "/partnerships#technology",
-        label: { en: "Technology Partners" },
-      },
+      { href: "/network", label: { en: "Media Ecosystem" } },
+      { href: "/local-news", label: { en: "Local News" } },
+      { href: "/technology", label: { en: "Technology" } },
+      { href: "/correspondents", label: { en: "Correspondents" } },
+    ],
+  },
+  {
+    label: { en: "Business" },
+    items: [
+      { href: "/advertise", label: { en: "Advertise" } },
+      { href: "/partnerships", label: { en: "Partnerships" } },
+      { href: "/media-kit", label: { en: "Media Kit" } },
+      { href: "/corporate", label: { en: "Corporate" } },
     ],
   },
 ];
 
 export const footerLegalNav: NavItem[] = [
-  { href: "/privacy", label: { en: "Privacy Policy" } },
-  { href: "/terms", label: { en: "Terms of Use" } },
-  { href: "/cookies", label: { en: "Cookie Notice" } },
+  { href: "/privacy", label: { en: "Privacy" } },
+  { href: "/terms", label: { en: "Terms" } },
+  { href: "/cookies", label: { en: "Cookies" } },
   { href: "/trust", label: { en: "Editorial Policy" } },
   { href: "/ethics", label: { en: "Code of Ethics" } },
-  { href: "/corrections", label: { en: "Corrections & Takedowns" } },
-  { href: "/grievance", label: { en: "Grievance Redressal" } },
+  { href: "/corrections", label: { en: "Corrections" } },
+  { href: "/grievance", label: { en: "Grievances" } },
   { href: "/advertising-policy", label: { en: "Advertising Policy" } },
-  { href: "/refunds", label: { en: "Refunds & Cancellations" } },
+  { href: "/refunds", label: { en: "Refunds" } },
   { href: "/contributor-terms", label: { en: "Contributor Terms" } },
 ];

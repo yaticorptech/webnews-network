@@ -39,7 +39,7 @@ const facts = [
   },
   {
     label: { en: "Flagship platform" },
-    value: { en: "WebNews.in" },
+    value: { en: `${site.platform.name} · ${site.platform.domain}` },
   },
   {
     label: { en: "Focus" },

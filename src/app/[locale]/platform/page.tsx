@@ -16,7 +16,7 @@ export const generateMetadata = pageMetadata({
   path: "/platform",
   title: { en: "WebNews — our flagship platform" },
   description: {
-    en: "WebNews.in is the flagship digital news platform of WebNews Network Pvt. Ltd. — designed around a local-first news model. News that starts where you are.",
+    en: "WebNewsX is the flagship digital news platform of WebNews Network Pvt. Ltd. — designed around a local-first news model. News that starts where you are.",
   },
 });
 
@@ -35,7 +35,7 @@ export default async function PlatformPage({ params }: PageParams) {
       <PageHero
         eyebrow="Our flagship platform"
         title="News That Starts Where You Are."
-        lede="WebNews.in is the flagship digital news platform of WebNews Network Pvt. Ltd."
+        lede="WebNewsX is the flagship digital news platform of WebNews Network Pvt. Ltd."
       />
 
       <Section>
@@ -52,7 +52,7 @@ export default async function PlatformPage({ params }: PageParams) {
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <ButtonLink href={site.product.newsroom} external>
-                Visit WebNews.in
+                Visit WebNewsX
               </ButtonLink>
               <ButtonLink href={`/${locale}/local-news`} variant="secondary">
                 The local news network

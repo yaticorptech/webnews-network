@@ -13,6 +13,11 @@ const socialLabels: Record<keyof typeof site.social, string> = {
   youtube: "YouTube",
 };
 
+/** Registered office on one line — the footer carries it as a statutory note. */
+const registeredOffice = site.address.lines.slice(0, 3).join(", ");
+
+const linkClass = "text-sm text-muted transition-colors hover:text-accent";
+
 export function Footer({
   locale,
   dict,
@@ -25,40 +30,28 @@ export function Footer({
 
   return (
     <footer className="rule-top bg-sunken">
-      <div className="shell py-14 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
+      <div className="shell py-10 md:py-12">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
           <div>
-            <Logo locale={locale} />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted">
+            <Logo locale={locale} compact />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               {dict.footerBlurb}
             </p>
-            <address className="mt-5 not-italic text-sm leading-relaxed text-muted">
-              <span className="font-semibold text-strong">
-                {site.registeredName}
-              </span>
-              {site.address.lines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-              <span className="mt-3 block">
-                <a
-                  href={`mailto:${site.email}`}
-                  className="text-accent hover:underline"
-                >
-                  {site.email}
-                </a>
-              </span>
-              <span className="block">
-                <a
-                  href={`tel:${site.phone.e164}`}
-                  className="transition-colors hover:text-accent"
-                >
-                  {site.phone.display}
-                </a>
-              </span>
-            </address>
-            <ul className="mt-6 flex flex-wrap gap-2">
+            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <a
+                href={`mailto:${site.email}`}
+                className="font-medium text-accent hover:underline"
+              >
+                {site.email}
+              </a>
+              <a
+                href={`tel:${site.phone.e164}`}
+                className="tabular-nums text-muted transition-colors hover:text-accent"
+              >
+                {site.phone.display}
+              </a>
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
               {(
                 Object.keys(site.social) as (keyof typeof site.social)[]
               ).map((key) => (
@@ -67,7 +60,7 @@ export function Footer({
                     href={site.social[key]}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex rounded-full border border-subtle px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:text-accent"
+                    className="inline-block py-1 text-xs font-medium text-muted transition-colors hover:text-accent"
                   >
                     {socialLabels[key]}
                   </a>
@@ -78,14 +71,14 @@ export function Footer({
 
           <nav
             aria-label="Footer"
-            className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4"
+            className="grid grid-cols-2 gap-8 sm:grid-cols-3"
           >
             {footerNav.map((group) => (
               <div key={group.label.en}>
                 <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-strong">
                   {t(group.label, locale)}
                 </h2>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-3 space-y-2">
                   {group.items.map((item) => (
                     <li key={item.href}>
                       {item.external ? (
@@ -93,15 +86,12 @@ export function Footer({
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm text-muted transition-colors hover:text-accent"
+                          className={linkClass}
                         >
                           {t(item.label, locale)}
                         </a>
                       ) : (
-                        <Link
-                          href={href(item.href)}
-                          className="text-sm text-muted transition-colors hover:text-accent"
-                        >
+                        <Link href={href(item.href)} className={linkClass}>
                           {t(item.label, locale)}
                         </Link>
                       )}
@@ -113,65 +103,38 @@ export function Footer({
           </nav>
         </div>
 
-        {/* The canonical brand statement — keep this sentence consistent
-            everywhere the company describes itself. */}
-        <p className="mt-12 max-w-3xl border-t border-subtle pt-6 text-sm leading-relaxed text-muted">
-          {t(site.brandStatement, locale)}
+        {/* Statutory line: registered name, CIN and registered office must be
+            visible from the home page, along with the grievance contact once
+            one is named. */}
+        <p className="mt-8 border-t border-subtle pt-5 text-xs leading-relaxed text-muted">
+          <span className="font-semibold text-strong">
+            {site.registeredName}
+          </span>
+          <span className="tabular-nums"> · CIN {site.cin}</span> · Registered
+          office: {registeredOffice}
+          {site.grievanceOfficer.name
+            ? ` · ${site.grievanceOfficer.designation}: ${site.grievanceOfficer.name}`
+            : ""}
         </p>
 
-        {/* Policies sit in their own row: there are too many for a column, and
-            the grievance contact has to be visible from the home page. */}
-        <nav
-          aria-label={dict.legal}
-          className="mt-6 border-t border-subtle pt-6"
-        >
-          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-strong">
-            {dict.legal}
-          </h2>
-          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5">
-            {footerLegalNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={href(item.href)}
-                  className="text-sm text-muted transition-colors hover:text-accent"
-                >
-                  {t(item.label, locale)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-sm text-muted">
-            {site.grievanceOfficer.designation}
-            {site.grievanceOfficer.name
-              ? `: ${site.grievanceOfficer.name}`
-              : ""}{" "}
-            ·{" "}
-            <a
-              href={`mailto:${site.email}?subject=Grievance`}
-              className="text-accent hover:underline"
-            >
-              {site.email}
-            </a>{" "}
-            ·{" "}
-            <a
-              href={`tel:${site.phone.e164}`}
-              className="transition-colors hover:text-accent"
-            >
-              {site.phone.display}
-            </a>
-          </p>
-        </nav>
-
-        <div className="mt-6 flex flex-col gap-3 border-t border-subtle pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
+        <div className="mt-4 flex flex-col gap-3 border-t border-subtle pt-4 text-xs text-muted lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+          <p className="shrink-0 py-1">
             © {year} {site.legalName}. {dict.footerRights}
-            <span className="block pt-1 tabular-nums sm:inline sm:pl-2 sm:pt-0">
-              CIN {site.cin}
-            </span>
           </p>
-          <p>
-            {site.name} · {t(site.tagline, locale)}
-          </p>
+          <nav aria-label={dict.legal}>
+            <ul className="flex flex-wrap gap-x-4 gap-y-0.5 lg:justify-end">
+              {footerLegalNav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={href(item.href)}
+                    className="inline-block py-1 transition-colors hover:text-accent"
+                  >
+                    {t(item.label, locale)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

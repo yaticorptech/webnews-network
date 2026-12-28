@@ -61,7 +61,7 @@ export default async function AdvertisePage({ params }: PageParams) {
       <Section tone="sunken">
         <SectionHead
           eyebrow="Placements"
-          title="Published placements on WebNews.in."
+          title="Published placements on WebNewsX."
           lede="All dimensions in pixels. Placements adapt responsively on mobile without cropping your creative."
         />
         <div className="mt-10 overflow-x-auto rounded-2xl border border-subtle">

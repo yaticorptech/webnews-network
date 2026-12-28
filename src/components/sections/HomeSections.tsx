@@ -102,8 +102,8 @@ export function PlatformStrip({
         <div>
           <SectionHead
             eyebrow="Our flagship platform"
-            title="WebNews — news that starts where you are."
-            lede="WebNews.in is being designed around a local-first digital news model, allowing people to discover stories based on where they live and what matters to their communities."
+            title="WebNewsX — news that starts where you are."
+            lede="WebNewsX is being designed around a local-first digital news model, allowing people to discover stories based on where they live and what matters to their communities."
           />
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href={site.product.newsroom} external>

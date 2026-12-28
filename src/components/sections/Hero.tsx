@@ -7,7 +7,7 @@ import type { Dictionary } from "@/i18n/dictionary";
 
 /* Core positioning — keep this wording in lockstep with the brand statement in
    src/content/site.ts. This site is the corporate identity of WebNews Network
-   Pvt. Ltd., distinct from the WebNews.in newsroom itself. */
+   Pvt. Ltd., distinct from the WebNewsX newsroom itself. */
 const heroCopy = {
   eyebrow: {
     en: "WebNews Network Pvt. Ltd.",
@@ -94,7 +94,7 @@ export function Hero({
                 Local-first by design
               </span>
               <span className="rounded-full bg-accent px-2 py-0.5 text-[0.65rem] font-semibold text-[var(--accent-contrast)]">
-                WebNews.in
+                {site.platform.name}
               </span>
             </div>
 
